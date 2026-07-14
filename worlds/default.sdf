@@ -15,6 +15,7 @@
     <plugin name="gz::sim::systems::ApplyLinkWrench" filename="gz-sim-apply-link-wrench-system"/>
     <plugin name="gz::sim::systems::NavSat" filename="gz-sim-navsat-system"/>
     <plugin name="gz::sim::systems::Sensors" filename="gz-sim-sensors-system">
+    <plugin name="gz::sim::systems::ForceTorque" filename="gz-sim-force_torque-system"/>
       <render_engine>ogre2</render_engine>
     </plugin>
     <gui fullscreen="false">
@@ -28,7 +29,8 @@
         <engine>ogre2</engine>
         <scene>scene</scene>
         <ambient_light>0.4 0.4 0.4</ambient_light>
-        <background_color>0.8 0.8 0.8</background_color>
+        <background_color>0.5 0.7 1.0</background_color>
+        <!--0.8 0.8 0.8-->
         <camera_pose>-6 0 6 0 0.5 0</camera_pose>
         <camera_clip>
           <near>0.25</near>
@@ -36,6 +38,14 @@
         </camera_clip>
       </plugin>
       <!-- Plugins that add functionality to the scene -->
+
+      <plugin filename="WrenchVisualizer" name="Wrench Visualizer">
+        <gz-gui>
+          <title>Wrench Visualizer</title>
+          <property key="state" type="string">docked</property>
+        </gz-gui>
+      </plugin>
+
       <plugin filename="EntityContextMenuPlugin" name="Entity context menu">
         <gz-gui>
           <property key="state" type="string">floating</property>
@@ -158,7 +168,7 @@
     <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
     <atmosphere type="adiabatic"/>
     <scene>
-      <grid>false</grid>
+      <grid>true</grid> <!--false-->
       <ambient>0.4 0.4 0.4 1</ambient>
       <background>0.7 0.7 0.7 1</background>
       <shadows>true</shadows>
@@ -185,7 +195,7 @@
           <geometry>
             <plane>
               <normal>0 0 1</normal>
-              <size>100 100</size>
+              <size>200 200</size>
             </plane>
           </geometry>
           <material>
@@ -234,8 +244,10 @@
     <spherical_coordinates>
       <surface_model>EARTH_WGS84</surface_model>
       <world_frame_orientation>ENU</world_frame_orientation>
-      <latitude_deg>47.397971057728974</latitude_deg>
-      <longitude_deg> 8.546163739800146</longitude_deg>
+      <latitude_deg>-33.927860</latitude_deg>
+      <!--47.397971057728974-->
+      <longitude_deg> 18.866352</longitude_deg>
+      <!--8.546163739800146-->
       <elevation>0</elevation>
     </spherical_coordinates>
   </world>
