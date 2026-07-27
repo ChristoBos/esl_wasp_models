@@ -7,11 +7,11 @@
 
     <link name="base_link">
       <inertial>
-        <mass>0.965</mass>
+        <mass>0.900692</mass>
         <inertia>
-          <ixx>7.2546e-3</ixx>
-          <iyy>7.5057e-3</iyy>
-          <izz>5.9237e-3</izz>
+          <ixx>6.354611e-3</ixx>
+          <iyy>6.849302e-3</iyy>
+          <izz>4.375925e-3</izz>
           <ixy>0.0</ixy>
           <ixz>0.0</ixz>
           <iyz>0.0</iyz>
@@ -144,13 +144,7 @@
       <!-- End collision-->
 
       <!--Sensors added as is from x500-->
-      <sensor name="base_ft_sensor" type="force_torque">
-        <always_on>1</always_on>
-        <update_rate>250</update_rate>
-        <force_torque>
-          <frame>child</frame>
-        </force_torque>
-      </sensor>
+      <!--Force-torque sensor: removed, no longer used-->
       <!--Barometer: removed because it is not on actual drone-->
       <!--<sensor name="air_pressure_sensor" type="air_pressure">
         <always_on>1</always_on>
@@ -239,9 +233,9 @@
       <velocity_decay/>
       <pose>0.0925 -0.1175 0.01 0 0 0</pose>
       <inertial>
-          <mass>0.016076923076923075</mass> <!--Change-->
+          <mass>0.016076923076923075</mass>
           <inertia>
-            <ixx>3.8464910483993325e-07</ixx> <!--Change-->
+            <ixx>3.8464910483993325e-07</ixx>
             <iyy>2.6115851691700804e-05</iyy>
             <izz>2.649858234714004e-05</izz>
           </inertia>
@@ -312,9 +306,9 @@
       <velocity_decay/>
       <pose>-0.0925 0.1175 0.01 0 0 0</pose>
       <inertial>
-          <mass>0.016076923076923075</mass> <!--Change-->
+          <mass>0.016076923076923075</mass>
           <inertia>
-            <ixx>3.8464910483993325e-07</ixx> <!--Change-->
+            <ixx>3.8464910483993325e-07</ixx>
             <iyy>2.6115851691700804e-05</iyy>
             <izz>2.649858234714004e-05</izz>
           </inertia>
@@ -385,9 +379,9 @@
       <velocity_decay/>
       <pose>0.0925 0.1175 0.01 0 0 0</pose>
       <inertial>
-          <mass>0.016076923076923075</mass> <!--Change-->
+          <mass>0.016076923076923075</mass>
           <inertia>
-            <ixx>3.8464910483993325e-07</ixx> <!--Change-->
+            <ixx>3.8464910483993325e-07</ixx>
             <iyy>2.6115851691700804e-05</iyy>
             <izz>2.649858234714004e-05</izz>
           </inertia>
@@ -397,7 +391,7 @@
         <geometry>
           <mesh>
             <scale>0.4 0.4 0.4</scale>
-            <uri>model://x500_base/meshes/1345_prop_ccw.stl</uri>
+            <uri>model://x500_base/meshes/1345_prop_cw.stl</uri>
           </mesh>
         </geometry>
         <material>
@@ -458,9 +452,9 @@
       <velocity_decay/>
       <pose>-0.0925 -0.1175 0.01 0 0 0</pose>
       <inertial>
-          <mass>0.016076923076923075</mass> <!--Change-->
+          <mass>0.016076923076923075</mass>
           <inertia>
-            <ixx>3.8464910483993325e-07</ixx> <!--Change-->
+            <ixx>3.8464910483993325e-07</ixx>
             <iyy>2.6115851691700804e-05</iyy>
             <izz>2.649858234714004e-05</izz>
           </inertia>
@@ -470,7 +464,7 @@
         <geometry>
           <mesh>
             <scale>0.4 0.4 0.4</scale>
-            <uri>model://x500_base/meshes/1345_prop_ccw.stl</uri>
+            <uri>model://x500_base/meshes/1345_prop_cw.stl</uri>
           </mesh>
         </geometry>
         <material>
@@ -532,14 +526,25 @@
       <jointName>rotor_0_joint</jointName>
       <linkName>rotor_0</linkName>
       <turningDirection>ccw</turningDirection>
+      <!-- timeConstant acts on ROTOR SPEED, not thrust. Linearised about an operating
+           point the two are equivalent (dT = 2*kappa*w0*dw), so 0.07 s here is
+           consistent with tau_motor = 0.07 s in Parameters.m. NOTE both are the
+           MODEL's assumed value: the thrust bench measures 0.037 s of lag plus
+           0.060 s of transport delay about hover. See README.md. -->
       <timeConstantUp>0.07</timeConstantUp>
       <timeConstantDown>0.07</timeConstantDown>
+      <!-- maxRotVelocity is the plugin's own saturation. The rotor speed PX4 actually
+           commands is capped by SIM_GZ_EC_MAX in the airframe file, which MUST match
+           this value or the sim silently loses thrust authority. -->
       <maxRotVelocity>1125.0</maxRotVelocity>
+      <!-- calibrated at the hover band (600-900 rad/s); the bench T/w^2 rises from
+           2.95e-6 to 3.79e-6 across the full range -->
       <motorConstant>3.4e-6</motorConstant>
       <momentConstant>0.016</momentConstant>
       <commandSubTopic>command/motor_speed</commandSubTopic>
       <motorNumber>0</motorNumber>
-      <rotorDragCoefficient>8.06428e-10</rotorDragCoefficient>
+      <!--rotorDragCoefficient>8.06428e-10</rotorDragCoefficient-->
+      <rotorDragCoefficient>0.0</rotorDragCoefficient>
       <rollingMomentCoefficient>1e-10</rollingMomentCoefficient>
       <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
       <motorType>velocity</motorType>
@@ -555,7 +560,8 @@
       <momentConstant>0.016</momentConstant>
       <commandSubTopic>command/motor_speed</commandSubTopic>
       <motorNumber>1</motorNumber>
-      <rotorDragCoefficient>8.06428e-10</rotorDragCoefficient>
+      <!--rotorDragCoefficient>8.06428e-10</rotorDragCoefficient-->
+      <rotorDragCoefficient>0.0</rotorDragCoefficient>
       <rollingMomentCoefficient>1e-10</rollingMomentCoefficient>
       <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
       <motorType>velocity</motorType>
@@ -571,7 +577,8 @@
       <momentConstant>0.016</momentConstant>
       <commandSubTopic>command/motor_speed</commandSubTopic>
       <motorNumber>2</motorNumber>
-      <rotorDragCoefficient>8.06428e-10</rotorDragCoefficient>
+      <!--rotorDragCoefficient>8.06428e-10</rotorDragCoefficient-->
+      <rotorDragCoefficient>0.0</rotorDragCoefficient>
       <rollingMomentCoefficient>1e-10</rollingMomentCoefficient>
       <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
       <motorType>velocity</motorType>
@@ -587,7 +594,8 @@
       <momentConstant>0.016</momentConstant>
       <commandSubTopic>command/motor_speed</commandSubTopic>
       <motorNumber>3</motorNumber>
-      <rotorDragCoefficient>8.06428e-10</rotorDragCoefficient>
+      <!--rotorDragCoefficient>8.06428e-10</rotorDragCoefficient-->
+      <rotorDragCoefficient>0.0</rotorDragCoefficient>
       <rollingMomentCoefficient>1e-10</rollingMomentCoefficient>
       <rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim>
       <motorType>velocity</motorType>
