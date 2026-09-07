@@ -12,14 +12,20 @@
            m_payload  = 0.25 kg   mass of the suspended point mass
            l_payload  = 1.00 m    pivot-to-mass distance (the "cable")
            pivot_z    = 0.00 m    pivot height in base_link frame
-           damping    = 1.5       viscous damping per gimbal axis
+           damping    = 0.005     viscous damping per gimbal axis
 
 
          Derived (m = 0.25, l = 1.0):
-           swing frequency  sqrt(g/l)/2pi = 0.498 Hz  (2.01 s period)
            inertia about pivot   m*l^2    = 0.25 kg m^2
-           damping ratio    c/(2*sqrt(I*m*g*l)) = c/1.566
+           damping ratio    c/(2*sqrt(I*m*g*l)) = c/1.566 = 0.0032
            1/e decay        1/(zeta*w_n),  w_n = sqrt(g/l) = 3.132 rad/s
+
+         SWING FREQUENCY: sqrt((g/l)(1 + m_payload/m_airframe))/2pi = 0.559 Hz
+           (m_airframe = 0.965 kg). Flight logs show 0.53-0.60 Hz, matching the
+           coupled figure. A filter centred on 0.498 misses by ~12%.
+
+         GIMBAL DAMPING REACTS ON THE AIRFRAME:
+           c = 0.031 gave an effective -0.35 m/s^2 per rad/s and the hover diverged;
 
          ================================================================== -->
 
@@ -113,7 +119,7 @@
           <upper>3.0</upper>
         </limit>
         <dynamics>
-          <damping>0.031</damping>
+          <damping>0.005</damping>
           <friction>0.0</friction>
           <spring_reference>0</spring_reference>
           <spring_stiffness>0</spring_stiffness>
@@ -128,7 +134,7 @@
           <upper>3.0</upper>
         </limit>
         <dynamics>
-          <damping>0.031</damping>
+          <damping>0.005</damping>
           <friction>0.0</friction>
           <spring_reference>0</spring_reference>
           <spring_stiffness>0</spring_stiffness>
